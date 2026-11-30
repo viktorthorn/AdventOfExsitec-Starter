@@ -1,0 +1,12 @@
+[package]
+name = "day10"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "day10-part1"
+path = "part1.rs"
+
+[[bin]]
+name = "day10-part2"
+path = "part2.rs"

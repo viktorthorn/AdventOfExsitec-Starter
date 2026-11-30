@@ -5,6 +5,8 @@ sample*.txt
 bin/
 obj/
 out/
+target/
+Cargo.lock
 __pycache__/
 node_modules/
 .vs/

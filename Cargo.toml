@@ -1,0 +1,5 @@
+# Every day's Rust package in one workspace, so Cargo works from anywhere in
+# the repository: cargo run -r --bin day01-part1
+[workspace]
+members = ["day*/rust"]
+resolver = "3"

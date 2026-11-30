@@ -1,5 +1,5 @@
 // Runs one solution the way the Advent of Exsitec server does: the file alone
-// in a temporary folder (saved as sol.py, sol.js, sol.ts or Program.cs), with
+// in a temporary folder (saved as sol.py, sol.js, sol.ts, Program.cs or main.rs), with
 // the input as input.txt in that folder and on stdin. Prints the answer (the
 // last line of output), the time and the character count.
 //
@@ -8,7 +8,7 @@
 //   node run.js 1 cs 2 --sample       day01/csharp/part2 on day01/sample.txt
 //   node run.js 1 ts 1 --expect 142   also checks the answer
 //
-// Languages: python (py), javascript (js), typescript (ts), csharp (cs).
+// Languages: python (py), javascript (js), typescript (ts), csharp (cs), rust (rs).
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
@@ -19,8 +19,12 @@ const LANGUAGES = {
   javascript: { source: 'javascript/partN.js', file: 'sol.js', run: [process.execPath, 'sol.js'] },
   typescript: { source: 'typescript/partN.ts', file: 'sol.ts', run: [process.execPath, 'sol.ts'] },
   csharp: { source: 'csharp/partN/Program.cs', file: 'Program.cs', run: ['dotnet', path.join('out', 'sol.dll')] },
+  rust: { source: 'rust/partN.rs', file: 'main.rs', run: [process.platform === 'win32' ? 'sol.exe' : 'sol'] }, // run from the temporary folder
 };
-const ALIASES = { py: 'python', js: 'javascript', ts: 'typescript', cs: 'csharp', 'c#': 'csharp' };
+const ALIASES = { py: 'python', js: 'javascript', ts: 'typescript', cs: 'csharp', 'c#': 'csharp', rs: 'rust' };
+
+// How the server builds Rust: plain rustc, no Cargo, warnings hidden.
+const RUSTC = ['--edition', '2024', '-C', 'opt-level=3', '-A', 'warnings', '-o', process.platform === 'win32' ? 'sol.exe' : 'sol', 'main.rs'];
 
 // The project file the server generates next to Program.cs.
 const CSPROJ = `<Project Sdk="Microsoft.NET.Sdk">
@@ -40,7 +44,7 @@ const CSPROJ = `<Project Sdk="Microsoft.NET.Sdk">
 
 const USAGE = `Usage: node run.js <day> <language> [part] [--sample] [--expect <answer>]
 Example: node run.js 1 python 1 --sample --expect 142
-Languages: python (py), javascript (js), typescript (ts), csharp (cs)`;
+Languages: python (py), javascript (js), typescript (ts), csharp (cs), rust (rs)`;
 
 class Failure extends Error {}
 const fail = (message) => { throw new Failure(message); };
@@ -80,7 +84,7 @@ function main(args) {
     console.warn(`Note: ${inputName} has Windows line endings (CRLF). The server's input has LF, so this run converts them.`);
     input = input.replace(/\r\n/g, '\n');
   }
-  if (/FILE\s*=\s*["']sample\.txt/.test(code)) {
+  if (/FILE\b[^=\n]*=\s*["']sample\.txt/.test(code)) {
     console.warn('Note: FILE is set to "sample.txt", but the server only has input.txt. Set it back before submitting.');
   }
 
@@ -112,8 +116,15 @@ function main(args) {
     }
   }
 
+  if (langId === 'rust') {
+    console.log('Building...');
+    const build = spawnSync('rustc', RUSTC, { cwd: work, env, encoding: 'utf8' });
+    if (build.error) fail(`Could not start rustc: ${build.error.message}`);
+    if (build.status !== 0) fail(`Build failed:\n${build.stderr.trim()}`);
+  }
+
   const started = performance.now();
-  const r = spawnSync(lang.run[0], lang.run.slice(1), {
+  const r = spawnSync(langId === 'rust' ? path.join(work, lang.run[0]) : lang.run[0], lang.run.slice(1), {
     cwd: work, env, input, encoding: 'utf8', stdio: ['pipe', 'pipe', 'inherit'], maxBuffer: 64 * 1024 * 1024,
   });
   const ms = performance.now() - started;
