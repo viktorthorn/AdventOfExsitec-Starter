@@ -1,0 +1,14 @@
+{
+  // Only for the editor: Node runs the .ts files directly and ignores this file.
+  // erasableSyntaxOnly flags what Node cannot run (enums, namespaces, parameter properties).
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "preserve",
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "types": ["node"]
+  },
+  "include": ["day*/typescript/*.ts"]
+}

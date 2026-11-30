@@ -1,0 +1,4 @@
+{
+  // New files (such as input.txt) get LF line endings, like the server's input.
+  "files.eol": "\n"
+}

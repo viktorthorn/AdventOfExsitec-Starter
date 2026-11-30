@@ -1,0 +1,12 @@
+# Advent of Code asks that puzzle inputs are not shared.
+input*.txt
+sample*.txt
+
+bin/
+obj/
+out/
+__pycache__/
+node_modules/
+.vs/
+.idea/
+*.user

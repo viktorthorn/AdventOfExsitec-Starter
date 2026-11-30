@@ -1,0 +1,50 @@
+<Solution>
+  <Folder Name="/day01/">
+    <Project Path="day01/csharp/part1/Day01Part1.csproj" />
+    <Project Path="day01/csharp/part2/Day01Part2.csproj" />
+  </Folder>
+  <Folder Name="/day02/">
+    <Project Path="day02/csharp/part1/Day02Part1.csproj" />
+    <Project Path="day02/csharp/part2/Day02Part2.csproj" />
+  </Folder>
+  <Folder Name="/day03/">
+    <Project Path="day03/csharp/part1/Day03Part1.csproj" />
+    <Project Path="day03/csharp/part2/Day03Part2.csproj" />
+  </Folder>
+  <Folder Name="/day04/">
+    <Project Path="day04/csharp/part1/Day04Part1.csproj" />
+    <Project Path="day04/csharp/part2/Day04Part2.csproj" />
+  </Folder>
+  <Folder Name="/day05/">
+    <Project Path="day05/csharp/part1/Day05Part1.csproj" />
+    <Project Path="day05/csharp/part2/Day05Part2.csproj" />
+  </Folder>
+  <Folder Name="/day06/">
+    <Project Path="day06/csharp/part1/Day06Part1.csproj" />
+    <Project Path="day06/csharp/part2/Day06Part2.csproj" />
+  </Folder>
+  <Folder Name="/day07/">
+    <Project Path="day07/csharp/part1/Day07Part1.csproj" />
+    <Project Path="day07/csharp/part2/Day07Part2.csproj" />
+  </Folder>
+  <Folder Name="/day08/">
+    <Project Path="day08/csharp/part1/Day08Part1.csproj" />
+    <Project Path="day08/csharp/part2/Day08Part2.csproj" />
+  </Folder>
+  <Folder Name="/day09/">
+    <Project Path="day09/csharp/part1/Day09Part1.csproj" />
+    <Project Path="day09/csharp/part2/Day09Part2.csproj" />
+  </Folder>
+  <Folder Name="/day10/">
+    <Project Path="day10/csharp/part1/Day10Part1.csproj" />
+    <Project Path="day10/csharp/part2/Day10Part2.csproj" />
+  </Folder>
+  <Folder Name="/day11/">
+    <Project Path="day11/csharp/part1/Day11Part1.csproj" />
+    <Project Path="day11/csharp/part2/Day11Part2.csproj" />
+  </Folder>
+  <Folder Name="/day12/">
+    <Project Path="day12/csharp/part1/Day12Part1.csproj" />
+    <Project Path="day12/csharp/part2/Day12Part2.csproj" />
+  </Folder>
+</Solution>
