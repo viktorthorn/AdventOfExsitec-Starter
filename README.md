@@ -76,7 +76,7 @@ It runs the file the way the server does: alone in a temporary folder, under the
 
 - **The answer is the last line of output.** You can print other things before it.
 - One file per submission, standard library only: no pip, npm, NuGet or crates.io packages.
-- **Python** is 3.11 on the server, so no 3.12+ syntax (such as `type X = ...`, `def f[T]()`, or reusing the same quote inside an f-string).
+- **Python** is 3.12 on the server, so no 3.13+ features.
 - **TypeScript** runs with Node's built-in type stripping: no `enum`, `namespace` or parameter properties, and use `import type` for type-only imports. `tsconfig.json` makes the editor point these out.
 - **C#** is top-level statements in `Program.cs` on .NET 10, with implicit usings on, nullable warnings off, unsafe code allowed and invariant globalization. `Directory.Build.props` uses the same settings, so if it builds here it builds there.
 - **Rust** is one file with a `main` function, built with plain `rustc` (edition 2024, `-C opt-level=3`), not Cargo, so the standard library only. The server has Rust 1.99. `cargo run -r` builds the same way.
@@ -87,7 +87,7 @@ It runs the file the way the server does: alone in a temporary folder, under the
 Only for the languages you use:
 
 - Node 24 or later (also needed for `run.js`)
-- Python 3.11 or later
+- Python 3.12 or later
 - .NET 10 SDK
 - Rust 1.85 or later (from [rustup.rs](https://rustup.rs))
 
