@@ -1,0 +1,13 @@
+<!-- Local only: the server and run.js build with their own project file and never read this. -->
+<Project>
+  <!-- Creates empty input.txt and sample.txt in the day folder, so the ones listed in the
+       solution can be opened and pasted into. Existing files are left alone. -->
+  <PropertyGroup>
+    <DayFolder>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\..'))</DayFolder>
+  </PropertyGroup>
+  <Target Name="CreateDayInputFiles" BeforeTargets="Build"
+          Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(DayFolder)', 'day\d\d$'))">
+    <Touch Files="$(DayFolder)\input.txt" AlwaysCreate="true" Condition="!Exists('$(DayFolder)\input.txt')" />
+    <Touch Files="$(DayFolder)\sample.txt" AlwaysCreate="true" Condition="!Exists('$(DayFolder)\sample.txt')" />
+  </Target>
+</Project>

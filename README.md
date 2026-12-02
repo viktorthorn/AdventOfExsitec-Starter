@@ -27,6 +27,7 @@ day02/ ... day12/
 run.js                      runs a solution the way the server does
 AdventOfExsitec.slnx        all C# projects, for Visual Studio and Rider
 Directory.Build.props       the server's C# build settings, shared by every project
+Directory.Build.targets     creates empty dayNN/input.txt and sample.txt when a C# project builds
 Cargo.toml                  all Rust packages in one Cargo workspace
 ```
 
@@ -58,7 +59,7 @@ The file is looked for next to the solution file first, which is where the serve
 
 For C# you can also open `AdventOfExsitec.slnx` in Visual Studio or Rider, set the day's project as the startup project and press Run.
 
-Each day folder in the solution lists that day's `input.txt` and `sample.txt`; they show as missing until you create them in the day folder on disk. Don't use **Add > New Item** on a day folder in the solution: solution folders aren't real folders, so Visual Studio puts the file in the repository root, and every day then reads that same file.
+Each day folder in the solution lists that day's `input.txt` and `sample.txt`. Building creates them empty in the day folder if they are missing, so build the solution once (Ctrl+Shift+B) and then open them from Solution Explorer and paste. Existing files are never touched. Don't use **Add > New Item** on a day folder in the solution: solution folders aren't real folders, so Visual Studio puts the file in the repository root, and every day then reads that same file.
 
 ### run.js
 
