@@ -58,6 +58,8 @@ The file is looked for next to the solution file first, which is where the serve
 
 For C# you can also open `AdventOfExsitec.slnx` in Visual Studio or Rider, set the day's project as the startup project and press Run.
 
+Each day folder in the solution lists that day's `input.txt` and `sample.txt`; they show as missing until you create them in the day folder on disk. Don't use **Add > New Item** on a day folder in the solution: solution folders aren't real folders, so Visual Studio puts the file in the repository root, and every day then reads that same file.
+
 ### run.js
 
 ```

@@ -1,49 +1,73 @@
 <Solution>
   <Folder Name="/day01/">
+    <File Path="day01/input.txt" />
+    <File Path="day01/sample.txt" />
     <Project Path="day01/csharp/part1/Day01Part1.csproj" />
     <Project Path="day01/csharp/part2/Day01Part2.csproj" />
   </Folder>
   <Folder Name="/day02/">
+    <File Path="day02/input.txt" />
+    <File Path="day02/sample.txt" />
     <Project Path="day02/csharp/part1/Day02Part1.csproj" />
     <Project Path="day02/csharp/part2/Day02Part2.csproj" />
   </Folder>
   <Folder Name="/day03/">
+    <File Path="day03/input.txt" />
+    <File Path="day03/sample.txt" />
     <Project Path="day03/csharp/part1/Day03Part1.csproj" />
     <Project Path="day03/csharp/part2/Day03Part2.csproj" />
   </Folder>
   <Folder Name="/day04/">
+    <File Path="day04/input.txt" />
+    <File Path="day04/sample.txt" />
     <Project Path="day04/csharp/part1/Day04Part1.csproj" />
     <Project Path="day04/csharp/part2/Day04Part2.csproj" />
   </Folder>
   <Folder Name="/day05/">
+    <File Path="day05/input.txt" />
+    <File Path="day05/sample.txt" />
     <Project Path="day05/csharp/part1/Day05Part1.csproj" />
     <Project Path="day05/csharp/part2/Day05Part2.csproj" />
   </Folder>
   <Folder Name="/day06/">
+    <File Path="day06/input.txt" />
+    <File Path="day06/sample.txt" />
     <Project Path="day06/csharp/part1/Day06Part1.csproj" />
     <Project Path="day06/csharp/part2/Day06Part2.csproj" />
   </Folder>
   <Folder Name="/day07/">
+    <File Path="day07/input.txt" />
+    <File Path="day07/sample.txt" />
     <Project Path="day07/csharp/part1/Day07Part1.csproj" />
     <Project Path="day07/csharp/part2/Day07Part2.csproj" />
   </Folder>
   <Folder Name="/day08/">
+    <File Path="day08/input.txt" />
+    <File Path="day08/sample.txt" />
     <Project Path="day08/csharp/part1/Day08Part1.csproj" />
     <Project Path="day08/csharp/part2/Day08Part2.csproj" />
   </Folder>
   <Folder Name="/day09/">
+    <File Path="day09/input.txt" />
+    <File Path="day09/sample.txt" />
     <Project Path="day09/csharp/part1/Day09Part1.csproj" />
     <Project Path="day09/csharp/part2/Day09Part2.csproj" />
   </Folder>
   <Folder Name="/day10/">
+    <File Path="day10/input.txt" />
+    <File Path="day10/sample.txt" />
     <Project Path="day10/csharp/part1/Day10Part1.csproj" />
     <Project Path="day10/csharp/part2/Day10Part2.csproj" />
   </Folder>
   <Folder Name="/day11/">
+    <File Path="day11/input.txt" />
+    <File Path="day11/sample.txt" />
     <Project Path="day11/csharp/part1/Day11Part1.csproj" />
     <Project Path="day11/csharp/part2/Day11Part2.csproj" />
   </Folder>
   <Folder Name="/day12/">
+    <File Path="day12/input.txt" />
+    <File Path="day12/sample.txt" />
     <Project Path="day12/csharp/part1/Day12Part1.csproj" />
     <Project Path="day12/csharp/part2/Day12Part2.csproj" />
   </Folder>
